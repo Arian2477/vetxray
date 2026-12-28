@@ -82,10 +82,28 @@ def pretty(f): return f.replace("_", " ")
 finding_rows = [(pretty(f), int(r.positives), f"{r.AP:.2f}", f"{r.AP_lo:.2f}–{r.AP_hi:.2f}", f"{r.AUC:.2f}",
                  f"{r.sensitivity:.2f}", f"{r.specificity:.2f}") for f, r in tm.sort_values("AP", ascending=False).iterrows()]
 macro_ap, macro_auc = tm.AP.mean(), tm.AUC.mean()
+pair_path = ROOT / "results/model_comparison/paired_vs_convnext_tiny.csv"
+pair = pd.read_csv(pair_path).set_index("model") if pair_path.exists() else None
+
+def vs_tiny(m):
+    if pair is None or m not in pair.index: return "–"
+    r = pair.loc[m]
+    if r.verdict == "baseline": return "reference"
+    return f"{r.diff_vs_convnext_tiny:+.3f} ({r.diff_lo:+.3f} to {r.diff_hi:+.3f}): {r.verdict}"
+
 cmp_rows = [] if cmp is None else [
     (m, r.group, f"{r.params_M:.0f} M", f"{r.val_macro_AP:.3f}", f"{r.test_macro_AP:.3f}",
-     f"{r.AP_lo:.3f}–{r.AP_hi:.3f}", f"{r.test_macro_AUC:.3f}", f"{r.ms_per_film:.1f}")
+     f"{r.AP_lo:.3f}–{r.AP_hi:.3f}", vs_tiny(m), f"{r.test_macro_AUC:.3f}", f"{r.ms_per_film:.1f}")
     for m, r in cmp.sort_values("test_macro_AP", ascending=False).iterrows()]
+
+SIZE_TEXT = ("**Does a bigger network help?** Not clearly. Inside the ConvNeXt family, going from Nano (15 M) to Base "
+             "(88 M, ×5.9 parameters) moved test macro AP from 0.527 to 0.561, but the paired 95 % interval of that gain "
+             "(−0.009 to +0.068) includes zero, and the curve is not monotonic: Small (50 M) scored below Tiny (28 M). "
+             "For Small and Base the validation score peaked at epoch 4 and then fell while the training loss kept "
+             "dropping (over-fitting): with about 5,000 training films, extra capacity buys little. **Architecture mattered more than size:** ResNet-50 and "
+             "ViT-Small were clearly worse than ConvNeXt-Tiny, while Swin-Tiny, ConvNeXt-Base and DenseNet-121 (7 M) were "
+             "statistically indistinguishable from it. The app keeps ConvNeXt-Tiny: statistically tied with the best, at "
+             "half the latency of Base.")
 
 def md_table(head, rows):
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rows])
@@ -96,13 +114,15 @@ def html_table(head, rows):
     return f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 F_HEAD = ["finding", "test positives", "AP", "AP 95% CI", "ROC-AUC", "sensitivity", "specificity"]
-C_HEAD = ["model", "group", "params", "val macro AP", "test macro AP", "95% CI", "test macro AUC", "ms / film"]
+C_HEAD = ["model", "group", "params", "val macro AP", "test macro AP", "95% CI", "vs ConvNeXt-Tiny (paired 95% CI)",
+          "test macro AUC", "ms / film"]
 png = checks["test chest films, PNG"]["accepted"]
 
 # ---------------------------------------------------------------- README
 comparison_md = ("\n## Model comparison\n\nNine ImageNet-pretrained backbones were trained with one identical recipe "
                  "(`notebooks/vetxray_model_comparison.ipynb`). The winner is chosen on **validation**; test is reported once. "
-                 "CIs are from a paired, animal-level bootstrap.\n\n" + md_table(C_HEAD, cmp_rows) + "\n") if cmp_rows else \
+                 "CIs are from a paired, animal-level bootstrap (1,000 resamples).\n\n" + md_table(C_HEAD, cmp_rows)
+                 + "\n\n" + SIZE_TEXT + "\n") if cmp_rows else \
                 ("\n## Model comparison\n\n`notebooks/vetxray_model_comparison.ipynb` trains nine backbones (ResNet-50, DenseNet-121, "
                  "EfficientNet-B3, ConvNeXt Nano/Tiny/Small/Base, Swin-Tiny, ViT-Small) with one identical recipe. Results will be added here.\n")
 
@@ -188,7 +208,7 @@ Code: MIT licence (see `LICENSE`).
 # ---------------------------------------------------------------- docs/index.html (GitHub Pages)
 cmp_html = (f"""<section><h2>Model comparison</h2>
 <p>Nine pretrained networks, one identical training recipe. The winner is chosen on validation; test is reported once.
-Intervals: paired, animal-level bootstrap.</p>{html_table(C_HEAD, cmp_rows)}</section>""" if cmp_rows else
+Intervals: paired, animal-level bootstrap.</p>{html_table(C_HEAD, cmp_rows)}<p>{re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(SIZE_TEXT))}</p></section>""" if cmp_rows else
             """<section><h2>Model comparison</h2><p>Nine networks (ResNet-50, DenseNet-121, EfficientNet-B3, ConvNeXt Nano/Tiny/Small/Base,
 Swin-Tiny, ViT-Small) trained with one identical recipe. Results coming soon.</p></section>""")
 page = f"""<!doctype html>

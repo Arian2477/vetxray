@@ -1,0 +1,36 @@
+{
+  "model_version": "vetxray-chest-7-compare-convnext_base",
+  "arch": "convnext_base.fb_in22k_ft_in1k",
+  "arch_kwargs": {},
+  "labels": ["cardiomegaly", "alveolar_pattern", "bronchial_pattern", "pleural_effusion", "mass", "interstitial_pattern", "pneumothorax"],
+  "thresholds": {
+    "cardiomegaly": 0.08913693577051163,
+    "alveolar_pattern": 0.17525558173656464,
+    "bronchial_pattern": 0.2286728471517563,
+    "pleural_effusion": 0.2447238266468048,
+    "mass": 0.17681369185447693,
+    "interstitial_pattern": 0.10856642574071884,
+    "pneumothorax": 0.2045007199048996
+  },
+  "img_size": 384,
+  "mean": [0.48500001430511475, 0.4560000002384186, 0.4059999883174896],
+  "std": [0.2290000021457672, 0.2240000069141388, 0.22499999403953552],
+  "config": {
+    "min_train_positives": 100, "img_size": 384, "epochs": 20, "patience": 5, "batch": 16,
+    "lr_backbone": 0.0001, "lr_head": 0.001, "weight_decay": 0.05, "warmup_epochs": 1, "dropout": 0.2,
+    "aug": {"rotate_deg": 7, "scale": 0.08, "shift": 0.05, "flip_p": 0.5, "gamma": 0.15, "contrast": 0.1, "brightness": 0.05},
+    "bootstrap": 1000, "baseline": "convnext_tiny", "seed": 42
+  },
+  "val_macro_ap": 0.5702567477838023,
+  "test_metrics": {
+    "cardiomegaly": {"positives": 262, "AP": 0.7635, "AUC": 0.8769, "sensitivity": 0.6641, "specificity": 0.9038, "PPV": 0.6692, "threshold": 0.0891},
+    "alveolar_pattern": {"positives": 153, "AP": 0.6653, "AUC": 0.9072, "sensitivity": 0.7974, "specificity": 0.8734, "PPV": 0.49, "threshold": 0.1753},
+    "bronchial_pattern": {"positives": 104, "AP": 0.4522, "AUC": 0.8404, "sensitivity": 0.3558, "specificity": 0.9629, "PPV": 0.4868, "threshold": 0.2287},
+    "pleural_effusion": {"positives": 70, "AP": 0.7848, "AUC": 0.9876, "sensitivity": 0.8286, "specificity": 0.9788, "PPV": 0.716, "threshold": 0.2447},
+    "mass": {"positives": 64, "AP": 0.2848, "AUC": 0.8173, "sensitivity": 0.2344, "specificity": 0.9744, "PPV": 0.3488, "threshold": 0.1768},
+    "interstitial_pattern": {"positives": 58, "AP": 0.2701, "AUC": 0.8301, "sensitivity": 0.4655, "specificity": 0.9271, "PPV": 0.2523, "threshold": 0.1086},
+    "pneumothorax": {"positives": 28, "AP": 0.7091, "AUC": 0.9661, "sensitivity": 0.6429, "specificity": 0.9911, "PPV": 0.6429, "threshold": 0.2045}
+  },
+  "data_credit": "VetXRay, Banzato, Burti, Zotti, Wodzinski, CC BY 4.0, doi:10.5281/zenodo.19051776",
+  "disclaimer": "Research model. Not a validated diagnostic device."
+}

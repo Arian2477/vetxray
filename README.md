@@ -30,7 +30,21 @@ the prevalence, not 0.5. Findings with fewer than 100 positive training films we
 
 ## Model comparison
 
-`notebooks/vetxray_model_comparison.ipynb` trains nine backbones (ResNet-50, DenseNet-121, EfficientNet-B3, ConvNeXt Nano/Tiny/Small/Base, Swin-Tiny, ViT-Small) with one identical recipe. Results will be added here.
+Nine ImageNet-pretrained backbones were trained with one identical recipe (`notebooks/vetxray_model_comparison.ipynb`). The winner is chosen on **validation**; test is reported once. CIs are from a paired, animal-level bootstrap (1,000 resamples).
+
+| model | group | params | val macro AP | test macro AP | 95% CI | vs ConvNeXt-Tiny (paired 95% CI) | test macro AUC | ms / film |
+|---|---|---|---|---|---|---|---|---|
+| swin_tiny | architecture | 28 M | 0.561 | 0.573 | 0.524–0.622 | +0.019 (-0.013 to +0.063): no clear difference | 0.884 | 8.5 |
+| convnext_base | size | 88 M | 0.570 | 0.561 | 0.497–0.615 | +0.008 (-0.021 to +0.036): no clear difference | 0.889 | 10.8 |
+| convnext_tiny | architecture + size | 28 M | 0.570 | 0.553 | 0.496–0.604 | reference | 0.880 | 5.3 |
+| densenet121 | architecture | 7 M | 0.563 | 0.548 | 0.497–0.600 | -0.005 (-0.035 to +0.034): no clear difference | 0.878 | 4.8 |
+| convnext_small | size | 49 M | 0.546 | 0.533 | 0.480–0.590 | -0.021 (-0.047 to +0.014): no clear difference | 0.883 | 7.8 |
+| convnext_nano | size | 15 M | 0.545 | 0.527 | 0.477–0.584 | -0.026 (-0.062 to +0.018): no clear difference | 0.871 | 3.8 |
+| efficientnet_b3 | architecture | 11 M | 0.532 | 0.519 | 0.470–0.571 | -0.034 (-0.069 to +0.011): no clear difference | 0.853 | 4.1 |
+| vit_small | architecture | 22 M | 0.506 | 0.482 | 0.427–0.536 | -0.071 (-0.110 to -0.030): worse | 0.868 | 3.4 |
+| resnet50 | architecture | 24 M | 0.499 | 0.479 | 0.425–0.542 | -0.075 (-0.115 to -0.030): worse | 0.859 | 3.8 |
+
+**Does a bigger network help?** Not clearly. Inside the ConvNeXt family, going from Nano (15 M) to Base (88 M, ×5.9 parameters) moved test macro AP from 0.527 to 0.561, but the paired 95 % interval of that gain (−0.009 to +0.068) includes zero, and the curve is not monotonic: Small (50 M) scored below Tiny (28 M). For Small and Base the validation score peaked at epoch 4 and then fell while the training loss kept dropping (over-fitting): with about 5,000 training films, extra capacity buys little. **Architecture mattered more than size:** ResNet-50 and ViT-Small were clearly worse than ConvNeXt-Tiny, while Swin-Tiny, ConvNeXt-Base and DenseNet-121 (7 M) were statistically indistinguishable from it. The app keeps ConvNeXt-Tiny: statistically tied with the best, at half the latency of Base.
 
 ## Input gate
 

@@ -1,0 +1,10 @@
+model,test_macro_AP,diff_vs_convnext_tiny,diff_lo,diff_hi,p_better,verdict
+swin_tiny,0.573,0.019,-0.013,0.063,0.883,no clear difference
+convnext_base,0.561,0.008,-0.021,0.036,0.727,no clear difference
+convnext_tiny,0.553,0.000,0.000,0.000,,baseline
+densenet121,0.548,-0.005,-0.035,0.034,0.434,no clear difference
+convnext_small,0.533,-0.021,-0.047,0.014,0.122,no clear difference
+convnext_nano,0.527,-0.026,-0.062,0.018,0.124,no clear difference
+efficientnet_b3,0.519,-0.034,-0.069,0.011,0.065,no clear difference
+vit_small,0.482,-0.071,-0.110,-0.030,0.001,worse
+resnet50,0.479,-0.075,-0.115,-0.030,0.000,worse
