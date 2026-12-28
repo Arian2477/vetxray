@@ -18,11 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DST = ROOT / "github"
 KAGGLE_DATASET = "https://www.kaggle.com/datasets/aliranjbar333/vetxray-512-dog-and-cat-thoracic-x-rays"
 ZENODO = "https://doi.org/10.5281/zenodo.19051776"
-REPO_URL = ""   # e.g. "https://github.com/<your-username>/vetxray" once the repository exists
+REPO_URL = "https://github.com/Arian2477/vetxray"   # e.g. "https://github.com/<your-username>/vetxray" once the repository exists
 
 # ---------------------------------------------------------------- copy
-if DST.exists():
-    shutil.rmtree(DST)
+if DST.exists():                                   # keep the git history, replace everything else
+    for c in DST.iterdir():
+        if c.name != ".git":
+            shutil.rmtree(c) if c.is_dir() else c.unlink()
 copies = {
     "kaggle/vetxray_chest_findings.ipynb": "notebooks/vetxray_chest_findings.ipynb",
     "kaggle/vetxray_model_comparison.ipynb": "notebooks/vetxray_model_comparison.ipynb",
@@ -346,7 +348,7 @@ __pycache__/
 .venv/
 """, encoding="utf-8")
 
-files = sorted(p for p in DST.rglob("*") if p.is_file())
+files = sorted(p for p in DST.rglob("*") if p.is_file() and ".git" not in p.parts)
 print(f"wrote {DST} : {len(files)} files, {sum(p.stat().st_size for p in files) / 1e6:.1f} MB")
 for p in files:
     print("  ", p.relative_to(DST))
