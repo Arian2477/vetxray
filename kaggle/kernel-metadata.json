@@ -1,0 +1,13 @@
+{
+  "id": "aliranjbar333/vetxray-7-chest-findings-in-dogs-cats",
+  "title": "VetXRay: 7 chest findings in dogs & cats",
+  "code_file": "vetxray_chest_findings.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["aliranjbar333/vetxray-512-dog-and-cat-thoracic-x-rays"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

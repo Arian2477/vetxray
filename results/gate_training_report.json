@@ -1,0 +1,90 @@
+{
+  "gate": {
+    "p_threshold": 0.11987405270338058,
+    "ood_threshold": 56.480438232421875,
+    "colour_threshold": 15.0,
+    "validation": {
+      "upright films accepted": 0.9879240943070731,
+      "plants accepted": 0.0,
+      "synthetic accepted": 0.0,
+      "rotated accepted": 0.135,
+      "inverted accepted": 0.0
+    }
+  },
+  "fast_checks": {
+    "test chest films": {
+      "n": 1156,
+      "accepted": 0.9870242214532872,
+      "via_inversion": 0
+    },
+    "test chest films as JPEG/PNG uploads": {
+      "n": 1156,
+      "accepted": 0.9826989619377162,
+      "via_inversion": 0
+    },
+    "test films, inverted polarity (app inverts back)": {
+      "n": 500,
+      "accepted": 0.986,
+      "via_inversion": 493
+    },
+    "test films rotated 90 deg (should be rejected)": {
+      "n": 400,
+      "rejected": 0.9225
+    },
+    "test films rotated 180 deg (should be rejected)": {
+      "n": 400,
+      "rejected": 0.9625
+    },
+    "test films rotated 270 deg (should be rejected)": {
+      "n": 400,
+      "rejected": 0.725
+    },
+    "test Dog LL accepted": {
+      "n": 510,
+      "accepted": 0.9921568627450981
+    },
+    "test Dog DV accepted": {
+      "n": 307,
+      "accepted": 0.993485342019544
+    },
+    "test Dog VD accepted": {
+      "n": 91,
+      "accepted": 0.989010989010989
+    },
+    "test Cat LL accepted": {
+      "n": 144,
+      "accepted": 0.9583333333333334
+    },
+    "test Cat DV accepted": {
+      "n": 65,
+      "accepted": 0.9846153846153847
+    },
+    "test Cat VD accepted": {
+      "n": 39,
+      "accepted": 0.9743589743589743
+    },
+    "held-out plant photos, grey (CNN gate alone)": {
+      "n": 1000,
+      "accepted": 0.0
+    },
+    "held-out plant photos, full app (colour rule first)": {
+      "n": 1000,
+      "accepted": 0.0
+    },
+    "held-out synthetic non-radiographs (grey path)": {
+      "n": 800,
+      "accepted": 0.0,
+      "by_kind": {
+        "document": 0.0,
+        "ui": 0.0,
+        "noise": 0.0,
+        "gradient": 0.0,
+        "shapes": 0.0,
+        "checker": 0.0,
+        "texture": 0.0,
+        "page_with_small_image": 0.0
+      }
+    }
+  },
+  "note": "Gate-CNN training report (film-level, before the app's orientation search). The authoritative end-to-end numbers of the app are in results/app_checks.json."
+}

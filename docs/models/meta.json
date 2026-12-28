@@ -1,0 +1,98 @@
+{
+ "model_version": "vetxray-chest-7-v1+gate2",
+ "labels": [
+  "cardiomegaly",
+  "alveolar_pattern",
+  "bronchial_pattern",
+  "pleural_effusion",
+  "mass",
+  "interstitial_pattern",
+  "pneumothorax"
+ ],
+ "thresholds": {
+  "cardiomegaly": 0.06301946938037872,
+  "alveolar_pattern": 0.1261378973722458,
+  "bronchial_pattern": 0.16411417722702026,
+  "pleural_effusion": 0.01750955730676651,
+  "mass": 0.24981309473514557,
+  "interstitial_pattern": 0.08299414813518524,
+  "pneumothorax": 0.005554925184696913
+ },
+ "gate": {
+  "p_threshold": 0.11987405270338058,
+  "ood_threshold": 56.480438232421875,
+  "colour_threshold": 15.0
+ },
+ "test_metrics": {
+  "cardiomegaly": {
+   "positives": 262.0,
+   "AP": 0.739,
+   "AP_lo": 0.644,
+   "AP_hi": 0.807,
+   "AUC": 0.873,
+   "sensitivity": 0.649,
+   "specificity": 0.933,
+   "PPV": 0.739
+  },
+  "alveolar_pattern": {
+   "positives": 153.0,
+   "AP": 0.683,
+   "AP_lo": 0.581,
+   "AP_hi": 0.769,
+   "AUC": 0.909,
+   "sensitivity": 0.752,
+   "specificity": 0.912,
+   "PPV": 0.567
+  },
+  "bronchial_pattern": {
+   "positives": 104.0,
+   "AP": 0.387,
+   "AP_lo": 0.282,
+   "AP_hi": 0.498,
+   "AUC": 0.787,
+   "sensitivity": 0.394,
+   "specificity": 0.934,
+   "PPV": 0.373
+  },
+  "pleural_effusion": {
+   "positives": 70.0,
+   "AP": 0.765,
+   "AP_lo": 0.605,
+   "AP_hi": 0.891,
+   "AUC": 0.98,
+   "sensitivity": 0.771,
+   "specificity": 0.982,
+   "PPV": 0.73
+  },
+  "mass": {
+   "positives": 64.0,
+   "AP": 0.214,
+   "AP_lo": 0.112,
+   "AP_hi": 0.354,
+   "AUC": 0.76,
+   "sensitivity": 0.172,
+   "specificity": 0.985,
+   "PPV": 0.407
+  },
+  "interstitial_pattern": {
+   "positives": 58.0,
+   "AP": 0.23,
+   "AP_lo": 0.125,
+   "AP_hi": 0.382,
+   "AUC": 0.809,
+   "sensitivity": 0.5,
+   "specificity": 0.904,
+   "PPV": 0.216
+  },
+  "pneumothorax": {
+   "positives": 28.0,
+   "AP": 0.621,
+   "AP_lo": 0.342,
+   "AP_hi": 0.826,
+   "AUC": 0.949,
+   "sensitivity": 0.643,
+   "specificity": 0.981,
+   "PPV": 0.45
+  }
+ }
+}

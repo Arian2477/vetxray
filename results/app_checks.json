@@ -1,0 +1,247 @@
+{
+  "test chest films, PNG": {
+    "n": 1156,
+    "accepted": 0.9991,
+    "outcomes": {
+      "ok": 1155,
+      "not_chest": 1
+    },
+    "corrections_applied": {
+      "rot0": 1128,
+      "rot270": 11,
+      "rot90": 9,
+      "rot180": 7
+    },
+    "original_orientation_restored": 0.9766
+  },
+  "findings on accepted test films (app path)": {
+    "cardiomegaly": {
+      "positives": 262,
+      "AP": 0.74,
+      "AUC": 0.873,
+      "sensitivity": 0.66,
+      "specificity": 0.932,
+      "PPV": 0.739
+    },
+    "alveolar_pattern": {
+      "positives": 152,
+      "AP": 0.7,
+      "AUC": 0.908,
+      "sensitivity": 0.763,
+      "specificity": 0.911,
+      "PPV": 0.566
+    },
+    "bronchial_pattern": {
+      "positives": 104,
+      "AP": 0.407,
+      "AUC": 0.806,
+      "sensitivity": 0.423,
+      "specificity": 0.935,
+      "PPV": 0.393
+    },
+    "pleural_effusion": {
+      "positives": 70,
+      "AP": 0.771,
+      "AUC": 0.97,
+      "sensitivity": 0.757,
+      "specificity": 0.981,
+      "PPV": 0.716
+    },
+    "mass": {
+      "positives": 64,
+      "AP": 0.199,
+      "AUC": 0.755,
+      "sensitivity": 0.109,
+      "specificity": 0.986,
+      "PPV": 0.318
+    },
+    "interstitial_pattern": {
+      "positives": 58,
+      "AP": 0.236,
+      "AUC": 0.818,
+      "sensitivity": 0.5,
+      "specificity": 0.905,
+      "PPV": 0.218
+    },
+    "pneumothorax": {
+      "positives": 28,
+      "AP": 0.652,
+      "AUC": 0.931,
+      "sensitivity": 0.679,
+      "specificity": 0.98,
+      "PPV": 0.463
+    }
+  },
+  "acceptance by species and view": {
+    "Dog LL": "1.000 (n=510)",
+    "Dog DV": "1.000 (n=307)",
+    "Dog VD": "1.000 (n=91)",
+    "Cat LL": "1.000 (n=144)",
+    "Cat DV": "1.000 (n=65)",
+    "Cat VD": "0.974 (n=39)"
+  },
+  "test chest films, JPEG/PNG exports (cropped, margins, blur, JPEG q55-95)": {
+    "n": 600,
+    "accepted": 0.9967,
+    "outcomes": {
+      "ok": 598,
+      "not_chest": 2
+    },
+    "corrections_applied": {
+      "rot0": 582,
+      "rot90": 8,
+      "rot270": 6,
+      "rot180": 2
+    }
+  },
+  "test films, inverted polarity": {
+    "n": 300,
+    "accepted": 1.0,
+    "outcomes": {
+      "ok": 300
+    },
+    "corrections_applied": {
+      "rot0+inv": 289,
+      "rot90+inv": 5,
+      "rot270+inv": 4,
+      "rot180+inv": 2
+    },
+    "original_orientation_restored": 0.9633
+  },
+  "test films rotated 90 deg (want: corrected)": {
+    "n": 300,
+    "accepted": 1.0,
+    "outcomes": {
+      "ok": 300
+    },
+    "corrections_applied": {
+      "rot270": 289,
+      "rot0": 5,
+      "rot180": 4,
+      "rot90": 2
+    },
+    "original_orientation_restored": 0.9633,
+    "macro_AUC_on_accepted": 0.867
+  },
+  "test films rotated 180 deg (want: corrected)": {
+    "n": 300,
+    "accepted": 1.0,
+    "outcomes": {
+      "ok": 300
+    },
+    "corrections_applied": {
+      "rot180": 289,
+      "rot270": 5,
+      "rot90": 4,
+      "rot0": 2
+    },
+    "original_orientation_restored": 0.9633,
+    "macro_AUC_on_accepted": 0.868
+  },
+  "test films rotated 270 deg (want: corrected)": {
+    "n": 300,
+    "accepted": 1.0,
+    "outcomes": {
+      "ok": 300
+    },
+    "corrections_applied": {
+      "rot90": 289,
+      "rot180": 5,
+      "rot0": 4,
+      "rot270": 2
+    },
+    "original_orientation_restored": 0.9633,
+    "macro_AUC_on_accepted": 0.867
+  },
+  "reference: macro AUC of the same 300 films unrotated": 0.867,
+  "test films, original DICOM files": {
+    "n": 100,
+    "accepted": 1.0,
+    "outcomes": {
+      "ok": 100
+    },
+    "corrections_applied": {
+      "rot0": 96,
+      "rot270": 2,
+      "rot180": 2
+    },
+    "original_orientation_restored": 0.96
+  },
+  "plant photos (colour JPEG files)": {
+    "n": 1000,
+    "accepted": 0.0,
+    "outcomes": {
+      "colour_photo": 985,
+      "not_chest": 15
+    }
+  },
+  "plant photos converted to grey": {
+    "n": 500,
+    "accepted": 0.0,
+    "outcomes": {
+      "not_chest": 500
+    }
+  },
+  "synthetic non-radiographs": {
+    "n": 800,
+    "accepted": 0.0,
+    "outcomes": {
+      "not_chest": 577,
+      "colour_photo": 123,
+      "blank": 100
+    },
+    "accepted_by_kind": {
+      "document": 0.0,
+      "ui": 0.0,
+      "noise": 0.0,
+      "gradient": 0.0,
+      "shapes": 0.0,
+      "checker": 0.0,
+      "texture": 0.0,
+      "page_with_small_image": 0.0
+    }
+  },
+  "Panje screenshots and a puppy photo": {
+    "1.png": "colour_photo",
+    "1_grey.png": "not_chest",
+    "2.png": "colour_photo",
+    "2_grey.png": "not_chest",
+    "3.png": "colour_photo",
+    "3_grey.png": "not_chest",
+    "puppy.png": "colour_photo",
+    "puppy_grey.png": "not_chest",
+    "4.png": "not_chest",
+    "4_grey.png": "not_chest"
+  },
+  "guards": {
+    "empty file": "unreadable",
+    "text file": "unreadable",
+    "tiny image": "too_small",
+    "blank grey image": "blank",
+    "41 MB upload": "too_large"
+  },
+  "informative: curator-excluded DICOMs (mostly whole-body or thorax+abdomen films)": {
+    "n": 100,
+    "accepted": 1.0,
+    "outcomes": {
+      "ok": 100
+    },
+    "corrections_applied": {
+      "rot0": 87,
+      "rot270": 5,
+      "rot90": 5,
+      "rot180": 3
+    }
+  },
+  "one request incl. heat map": {
+    "seconds": 0.16,
+    "device": "cuda",
+    "flagged": [
+      "pleural_effusion",
+      "alveolar_pattern"
+    ],
+    "label": "pleural_effusion|cardiomegaly",
+    "heatmap": true,
+    "same_answer_twice": true
+  }
+}

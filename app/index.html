@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بررسی رادیوگراف قفسهٔ سینه | پنجه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+  :root{
+    --bg:#f3f7f2; --card:#ffffff; --soft:#eaf3ec; --line:#d9e6dc; --ink:#14201a; --muted:#56635b;
+    --green:#17693b; --green-2:#1f7d48; --amber:#b86e00; --amber-bg:#fff6e6; --red:#b3261e; --cream:#fbf6ea;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+  a{color:var(--green)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header{background:var(--cream);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .logo{width:44px;height:44px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+  .brand b{display:block;font-size:22px;line-height:1.2}
+  .brand small{color:var(--muted);font-size:13px}
+  .pill{background:var(--green);color:#fff;border-radius:14px;padding:10px 20px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 32px}
+  .hero-icon{width:56px;height:56px;border-radius:16px;background:#fbe9d2;display:grid;place-items:center;margin-bottom:12px}
+  h1{font-size:clamp(30px,5vw,50px);margin:0 0 12px;font-weight:800;line-height:1.35}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--green);color:#fff;
+       font:700 17px Vazirmatn,Tahoma,sans-serif;padding:14px 32px;cursor:pointer;text-decoration:none;box-shadow:0 8px 18px rgba(23,105,59,.22)}
+  .btn:hover{background:var(--green-2)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .art{background:#e2eee4;border-radius:32px;padding:26px}
+  .art svg{display:block;width:100%;height:auto;border-radius:24px;background:#fdf3e4}
+  .notice{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;margin:8px 0 40px}
+  .notice h2{font-size:19px;margin:0 0 6px}
+  .notice ul{margin:6px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .notice li{margin:4px 0}
+  h2.section{font-size:30px;margin:10px 0 18px}
+  .outer{background:#f7faf6;border:1px solid var(--line);border-radius:28px;padding:34px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .card h3{margin:0 0 4px;font-size:22px}
+  .card > p{margin:0 0 22px;color:var(--muted)}
+  .tool{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:start}
+  .drop{border:2px dashed var(--line);border-radius:18px;padding:22px 24px;background:#fafcf9;transition:.15s}
+  .drop.over{border-color:var(--green);background:var(--soft)}
+  .drop b{display:block;font-size:16px}
+  .drop .tiny{color:var(--muted);font-size:14px;margin:4px 0 14px}
+  .file-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .file-btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 18px;cursor:pointer;font:500 15px Vazirmatn,Tahoma,sans-serif}
+  .file-name{color:var(--muted);font-size:14px;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
+  .preview{margin-top:18px;display:none;justify-content:flex-start}
+  .preview img{max-width:100%;max-height:360px;border-radius:14px;border:1px solid var(--line);background:#000}
+  .preview .dicom{background:var(--soft);border-radius:14px;padding:14px 18px;color:var(--muted)}
+  .actions{margin-top:18px;display:flex;gap:12px;align-items:center}
+  .btn.small{font-size:15px;padding:11px 26px;border-radius:12px;box-shadow:none}
+  .spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--green);animation:spin 1s linear infinite;display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .side{background:#eef4ef;border-radius:var(--radius);padding:22px}
+  .side h4{margin:0 0 8px;font-size:16px}
+  .side ol{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14px}
+  .side .ok{color:var(--green);font-weight:700}
+  .side .no{color:var(--red);font-weight:700}
+  #result{margin-top:26px;border-top:1px solid var(--line);padding-top:22px;display:none}
+  .verdict{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--soft);border-radius:18px;padding:18px 24px;margin-bottom:16px}
+  .verdict b{font-size:20px}
+  .verdict span{color:var(--green);font-size:17px}
+  .verdict.clear{background:#eef6f0}
+  .reject{background:var(--amber-bg);border:1px solid #f1d5a3;color:#5c3a00;border-radius:18px;padding:18px 22px}
+  .reject b{display:block;color:var(--amber);font-size:18px;margin-bottom:4px}
+  .rows{display:grid;gap:4px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .row .name{font-weight:500}
+  .row .name small{color:var(--muted);font-size:12px;display:block;line-height:1.4;unicode-bidi:isolate}
+  .row .val{font-variant-numeric:tabular-nums}
+  .tag{font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-inline-start:8px;background:#fde8e6;color:var(--red)}
+  .bar{grid-column:1 / -1;position:relative;height:6px;background:#e7ece8;border-radius:6px}
+  .bar i{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:6px;background:var(--green)}
+  .bar i.hot{background:var(--red)}
+  .bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#33403a;opacity:.55}
+  .legend{color:var(--muted);font-size:13px;margin:10px 0 0}
+  .heat{margin-top:20px;display:none}
+  .heat img{max-width:100%;max-height:420px;border-radius:14px;border:1px solid var(--line)}
+  .heat p{color:var(--muted);font-size:13px;margin:6px 0 0}
+  .disclaimer{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:18px;color:var(--muted);font-size:14px}
+  footer{color:var(--muted);font-size:13px;padding:36px 0 48px}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:28px}
+    .art{order:-1;padding:14px}
+    .tool{grid-template-columns:1fr}
+    .outer{padding:0;border:0;background:none}
+    .card{padding:18px}
+    header nav{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo">پ</span><span><b>پنجه</b><small>دستیار هوشمند حیوانات خانگی</small></span></a>
+    <a class="pill" href="#use-tool">بررسی رادیوگراف</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="hero-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#17693b" stroke-width="2" stroke-linecap="round"><path d="M16 4v24"/><path d="M16 9c-3-1-7 0-9 3M16 9c3-1 7 0 9 3M16 14c-3-1-8 0-10 3M16 14c3-1 8 0 10 3M16 19c-3-1-8 0-10 3M16 19c3-1 8 0 10 3"/></svg>
+      </div>
+      <h1>بررسی رادیوگراف قفسهٔ سینه</h1>
+      <p class="lead">یک رادیوگراف قفسهٔ سینهٔ سگ یا گربه بارگذاری کنید تا امتیاز مدل برای ۷ یافتهٔ شایع رادیولوژیک نمایش داده شود.</p>
+      <a class="btn" href="#use-tool">شروع استفاده</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <rect x="70" y="30" width="260" height="240" rx="18" fill="#1d2622"/>
+        <g stroke="#e9efe9" stroke-linecap="round" fill="none" opacity=".9">
+          <path d="M200 50v200" stroke-width="6"/>
+          <path d="M200 80c-40-8-80 2-100 26M200 80c40-8 80 2 100 26" stroke-width="4"/>
+          <path d="M200 108c-45-8-88 4-108 30M200 108c45-8 88 4 108 30" stroke-width="4"/>
+          <path d="M200 136c-45-8-88 4-106 32M200 136c45-8 88 4 106 32" stroke-width="4"/>
+          <path d="M200 164c-42-8-82 4-98 30M200 164c42-8 82 4 98 30" stroke-width="4"/>
+          <path d="M200 192c-36-6-70 4-84 24M200 192c36-6 70 4 84 24" stroke-width="4"/>
+        </g>
+        <ellipse cx="218" cy="170" rx="44" ry="52" fill="#e9efe9" opacity=".28"/>
+        <circle cx="306" cy="226" r="34" fill="none" stroke="#17693b" stroke-width="10"/>
+        <path d="M330 250l34 34" stroke="#17693b" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="notice">
+    <h2>این ابزار چه تصویری را می‌پذیرد؟</h2>
+    <ul>
+      <li><b>فقط رادیوگراف قفسهٔ سینهٔ سگ یا گربه</b>، نمای جانبی (LL) یا پشتی‌شکمی/شکمی‌پشتی (DV/VD). اگر تصویر چرخیده یا نگاتیو باشد، خودکار اصلاح می‌شود.</li>
+      <li>فایل DICOM اصلی بهترین نتیجه را می‌دهد. خروجی JPEG، PNG یا WebP از نرم‌افزار رادیولوژی هم قابل قبول است.</li>
+      <li>عکس رنگی، عکس حیوان، اسکرین‌شات صفحه، سند یا هر تصویر نامربوط دیگر پذیرفته نمی‌شود.</li>
+      <li>این ابزار برای کمک به دامپزشک طراحی شده و جایگزین تفسیر رادیولوژیست نیست.</li>
+    </ul>
+  </section>
+
+  <h2 class="section" id="use-tool">حالا امتحان کنید</h2>
+  <div class="outer">
+    <div class="card">
+      <h3>بررسی رادیوگراف قفسهٔ سینه</h3>
+      <p>رادیوگراف را بارگذاری کنید تا امتیاز مدل برای هر یافته و ناحیه‌ای که مدل به آن توجه کرده نمایش داده شود.</p>
+      <div class="tool">
+        <div>
+          <div class="drop" id="drop">
+            <b>رادیوگراف را انتخاب کنید</b>
+            <div class="tiny">DICOM، JPEG، PNG یا WebP؛ حداکثر ۴۰ مگابایت</div>
+            <div class="file-row">
+              <label class="file-btn" for="file">انتخاب فایل</label>
+              <input id="file" type="file" accept=".dcm,.dicom,image/jpeg,image/png,image/webp,application/dicom" hidden>
+              <span class="file-name" id="file-name">فایلی انتخاب نشده</span>
+            </div>
+          </div>
+          <div class="preview" id="preview"></div>
+          <div class="actions">
+            <button class="btn small" id="go" disabled>بررسی تصویر</button>
+            <span class="spinner" id="spin" aria-label="در حال بررسی"></span>
+          </div>
+          <div id="result" aria-live="polite"></div>
+        </div>
+        <aside class="side">
+          <h4>یافته‌هایی که بررسی می‌شوند</h4>
+          <ol>
+            <li>بزرگی قلب (Cardiomegaly)</li>
+            <li>افیوژن پلورال (Pleural effusion)</li>
+            <li>پنوموتوراکس (Pneumothorax)</li>
+            <li>الگوی آلوئولار (Alveolar pattern)</li>
+            <li>الگوی برونشیال (Bronchial pattern)</li>
+            <li>الگوی اینترستیشیال (Interstitial pattern)</li>
+            <li>توده (Mass)</li>
+          </ol>
+          <h4 style="margin-top:16px">بررسی نمی‌شود</h4>
+          <p style="margin:0;color:var(--muted);font-size:14px">مگاازوفاگوس، جسم خارجی، فتق، شکستگی، کلاپس نای و سایر یافته‌های کم‌تعداد. نبودِ هشدار به معنای سالم بودن نیست.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    مدل پژوهشی پنجه، آموزش‌دیده روی مجموعه‌دادهٔ عمومی VetXRay (Banzato و همکاران، CC BY 4.0). تصویر شما فقط برای همین بررسی پردازش می‌شود و ذخیره نمی‌شود.
+  </footer>
+</main>
+
+<script>
+const API = "/api/analyze";          // آدرس سرویس در سایت پنجه
+const MAX_MB = 40;
+const fa = (n, d = 0) => Number(n).toLocaleString("fa-IR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const $ = id => document.getElementById(id);
+let chosen = null;
+
+function pick(file){
+  chosen = null; $("result").style.display = "none"; $("preview").style.display = "none";
+  if (!file) return;
+  $("file-name").textContent = file.name;
+  if (file.size > MAX_MB * 1024 * 1024){ showReject("حجم فایل بیشتر از ۴۰ مگابایت است."); $("go").disabled = true; return; }
+  chosen = file; $("go").disabled = false;
+  const pv = $("preview"); pv.innerHTML = ""; pv.style.display = "flex";
+  if (/^image\/(jpeg|png|webp)$/.test(file.type)){
+    const img = new Image(); img.alt = "پیش‌نمایش تصویر"; img.src = URL.createObjectURL(file); pv.appendChild(img);
+  } else {
+    pv.innerHTML = '<div class="dicom">فایل DICOM انتخاب شد. پیش‌نمایش در مرورگر ممکن نیست؛ پس از بررسی، تصویر پردازش‌شده نمایش داده می‌شود.</div>';
+  }
+}
+$("file").addEventListener("change", e => pick(e.target.files[0]));
+const drop = $("drop");
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => {e.preventDefault(); drop.classList.add("over");}));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => {e.preventDefault(); drop.classList.remove("over");}));
+drop.addEventListener("drop", e => pick(e.dataTransfer.files[0]));
+
+function showReject(msg){
+  const r = $("result"); r.style.display = "block";
+  r.innerHTML = `<div class="reject"><b>این تصویر قابل بررسی نیست</b>${msg}</div>`;
+}
+
+function render(d){
+  const r = $("result"); r.style.display = "block";
+  if (d.status !== "ok"){ showReject(d.message || "تصویر پذیرفته نشد."); return; }
+  const flagged = d.findings.filter(f => f.flagged);
+  const head = flagged.length
+    ? `<div class="verdict"><b>${flagged.map(f => f.name_fa.split(" (")[0]).join("، ")}</b><span>${fa(flagged.length)} یافتهٔ مشکوک</span></div>`
+    : `<div class="verdict clear"><b>هیچ‌یک از ۷ یافته از آستانه بالاتر نیست</b><span>بدون هشدار</span></div>`;
+  const rows = d.findings.map(f => {
+    const pct = Math.min(100, f.score * 100), thr = Math.min(100, f.threshold * 100);
+    return `<div class="row">
+      <div class="name">${f.name_fa}<small>${f.name_en}</small>${f.flagged ? '<span class="tag">مشکوک</span>' : ""}</div>
+      <div class="val">${fa(pct, 1)}٪</div>
+      <div class="bar"><i class="${f.flagged ? "hot" : ""}" style="width:${pct}%"></i><u style="inset-inline-start:${thr}%" title="آستانه"></u></div>
+    </div>`;
+  }).join("");
+  const fixes = [];
+  if (d.inverted) fixes.push("تصویر نگاتیو بود و معکوس شد");
+  if (d.rotated_degrees) fixes.push(`تصویر ${fa(d.rotated_degrees)} درجه چرخانده شد`);
+  const inv = fixes.length ? `<p class="legend">اصلاح خودکار: ${fixes.join("، ")}.</p>` : "";
+  r.innerHTML = head + `<div class="rows">${rows}</div>
+    <p class="legend">خط عمودی کوچک روی هر نوار، آستانهٔ هشدار آن یافته است. امتیاز مدل، تضمین درستی نتیجه نیست.</p>${inv}
+    <div class="heat" id="heat"><img alt="نقشهٔ توجه مدل"><p></p></div>
+    <div class="disclaimer">این نتیجه یک مدل پژوهشی است و تشخیص قطعی نیست. تفسیر نهایی رادیوگراف با دامپزشک یا رادیولوژیست است. اگر حیوان تنگی نفس یا علائم حاد دارد، منتظر این نتیجه نمانید.</div>`;
+  if (d.heatmap_png){
+    const h = $("heat"); h.style.display = "block";
+    h.querySelector("img").src = d.heatmap_png;
+    const f = d.findings.find(x => x.key === d.heatmap_for);
+    h.querySelector("p").textContent = `ناحیه‌هایی که مدل برای «${f ? f.name_fa : d.heatmap_for}» بیشتر به آن‌ها توجه کرده (Grad-CAM). این نقشه محل دقیق ضایعه نیست.`;
+  }
+}
+
+$("go").addEventListener("click", async () => {
+  if (!chosen) return;
+  $("go").disabled = true; $("spin").style.display = "inline-block";
+  try{
+    const fd = new FormData(); fd.append("image", chosen, chosen.name);
+    const res = await fetch(API, {method: "POST", body: fd});
+    if (!res.ok) throw new Error(res.status);
+    render(await res.json());
+  } catch (e){
+    showReject("خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
+  } finally {
+    $("go").disabled = false; $("spin").style.display = "none";
+  }
+});
+</script>
+</body>
+</html>

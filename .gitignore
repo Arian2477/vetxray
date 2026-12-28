@@ -1,0 +1,13 @@
+# data and weights are never committed
+data/*.npy
+data/*.csv
+raw/
+*.pt
+*.pth
+*.zip
+*.xlsx
+results/test_inputs/
+results/*quick*
+__pycache__/
+.ipynb_checkpoints/
+.venv/

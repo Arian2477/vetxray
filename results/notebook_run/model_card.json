@@ -1,0 +1,110 @@
+{
+  "model_version": "vetxray-chest-7-v1",
+  "arch": "convnext_tiny.fb_in22k_ft_in1k",
+  "labels": [
+    "cardiomegaly",
+    "alveolar_pattern",
+    "bronchial_pattern",
+    "pleural_effusion",
+    "mass",
+    "interstitial_pattern",
+    "pneumothorax"
+  ],
+  "thresholds": {
+    "cardiomegaly": 0.06301946938037872,
+    "alveolar_pattern": 0.1261378973722458,
+    "bronchial_pattern": 0.16411417722702026,
+    "pleural_effusion": 0.01750955730676651,
+    "mass": 0.24981309473514557,
+    "interstitial_pattern": 0.08299414813518524,
+    "pneumothorax": 0.005554925184696913
+  },
+  "img_size": 384,
+  "preprocessing": "vxr-pre-1.0: percentile window P0.5-P99.5, bone bright, long side 512, zero pad; then 384 bilinear",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "best_epoch": 9,
+  "val_macro_ap": 0.5881949044752217,
+  "test_metrics": {
+    "cardiomegaly": {
+      "positives": 262,
+      "AP": 0.7387,
+      "AP_lo": 0.6442,
+      "AP_hi": 0.807,
+      "AUC": 0.8726,
+      "sensitivity": 0.6489,
+      "specificity": 0.9329,
+      "PPV": 0.7391
+    },
+    "alveolar_pattern": {
+      "positives": 153,
+      "AP": 0.6828,
+      "AP_lo": 0.5806,
+      "AP_hi": 0.7695,
+      "AUC": 0.9091,
+      "sensitivity": 0.7516,
+      "specificity": 0.9123,
+      "PPV": 0.5665
+    },
+    "bronchial_pattern": {
+      "positives": 104,
+      "AP": 0.3872,
+      "AP_lo": 0.2825,
+      "AP_hi": 0.4981,
+      "AUC": 0.787,
+      "sensitivity": 0.3942,
+      "specificity": 0.9344,
+      "PPV": 0.3727
+    },
+    "pleural_effusion": {
+      "positives": 70,
+      "AP": 0.7654,
+      "AP_lo": 0.6051,
+      "AP_hi": 0.8911,
+      "AUC": 0.9801,
+      "sensitivity": 0.7714,
+      "specificity": 0.9816,
+      "PPV": 0.7297
+    },
+    "mass": {
+      "positives": 64,
+      "AP": 0.2138,
+      "AP_lo": 0.1124,
+      "AP_hi": 0.3544,
+      "AUC": 0.7601,
+      "sensitivity": 0.1719,
+      "specificity": 0.9853,
+      "PPV": 0.4074
+    },
+    "interstitial_pattern": {
+      "positives": 58,
+      "AP": 0.2302,
+      "AP_lo": 0.1254,
+      "AP_hi": 0.3817,
+      "AUC": 0.8093,
+      "sensitivity": 0.5,
+      "specificity": 0.9044,
+      "PPV": 0.2164
+    },
+    "pneumothorax": {
+      "positives": 28,
+      "AP": 0.6207,
+      "AP_lo": 0.3419,
+      "AP_hi": 0.8261,
+      "AUC": 0.9494,
+      "sensitivity": 0.6429,
+      "specificity": 0.9805,
+      "PPV": 0.45
+    }
+  },
+  "data_credit": "VetXRay, Banzato, Burti, Zotti, Wodzinski, CC BY 4.0, doi:10.5281/zenodo.19051776",
+  "disclaimer": "Research model. Not a validated diagnostic device."
+}

@@ -1,0 +1,8 @@
+factor,group,films,findings_scored,macro_AP
+species,Cat,248,6,0.472068111868099
+species,Dog,908,7,0.5422107183282113
+projection,LL,654,7,0.5489330090016
+projection,DV,372,7,0.4177969750676409
+projection,VD,130,6,0.5053275597483716
+scanner,Carestream,812,7,0.5208431263997084
+scanner,Fuji,344,7,0.5332419092900789

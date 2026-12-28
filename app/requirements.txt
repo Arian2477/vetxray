@@ -1,0 +1,10 @@
+# Panje VetXRay app (CPU is enough: < 1 s per film including the heat map)
+# For a CPU-only server install torch from https://download.pytorch.org/whl/cpu
+torch==2.11.0
+timm==1.0.30
+numpy==2.5.2
+pillow==12.3.0
+pydicom==3.0.2
+fastapi==0.168.5
+uvicorn==0.58.0
+python-multipart==0.0.37

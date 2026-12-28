@@ -1,0 +1,14 @@
+{
+  "title": "VetXRay 512 - dog & cat thoracic X-rays (animal split)",
+  "id": "aliranjbar333/vetxray-512-dog-and-cat-thoracic-x-rays",
+  "subtitle": "7,648 canine and feline chest radiographs, 512 px, 17 findings, animal-level split",
+  "description": "See DATASET_DESCRIPTION.md",
+  "licenses": [{"name": "CC-BY-4.0"}],
+  "keywords": ["veterinary", "x-ray", "medicine", "image classification", "dogs", "cats"],
+  "resources": [
+    {"path": "images_512.npy", "description": "uint8 array (7648, 512, 512)"},
+    {"path": "vetxray_metadata.csv", "description": "one row per film: species, breed, projection, quality, tags, scanner, group, split"},
+    {"path": "cache_index.csv", "description": "FileName -> row of images_512.npy"},
+    {"path": "DATASET_DESCRIPTION.md", "description": "dataset card and attribution"}
+  ]
+}
