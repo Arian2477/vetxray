@@ -236,7 +236,7 @@ page = f"""<!doctype html>
   .vx-grid figure{{margin:0}} .vx-grid canvas{{width:100%;height:auto;border-radius:12px;background:#000;display:block}}
   figcaption{{font-size:13px;color:var(--muted);margin-top:6px}}
   .vx-summary{{margin:0 0 8px}} .vx-note{{background:#eef4fb;border-radius:10px;padding:6px 10px;font-size:14px}}
-  .vx-row{{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:10px;width:100%;padding:7px 10px;
+  .vx-row{{display:grid;grid-template-columns:150px 1fr 54px 76px;align-items:center;gap:10px;width:100%;padding:7px 10px;
           margin:3px 0;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer;text-align:left}}
   .vx-row.on{{border-color:#e0a63a;background:#fff8ea}} .vx-row.on .vx-name{{font-weight:700}}
   .vx-row.sel{{outline:2px solid var(--green)}}
@@ -245,6 +245,11 @@ page = f"""<!doctype html>
   .vx-row.on .vx-bar i{{background:#e0a63a}}
   .vx-bar em{{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#1d2421}}
   .vx-score{{text-align:right;font-variant-numeric:tabular-nums}}
+  .vx-tag{{font-size:12px;border-radius:8px;padding:1px 7px;text-align:center;color:var(--muted)}}
+  .vx-tag.strong{{background:#e0a63a;color:#fff}} .vx-tag.borderline{{background:#fbe6bd;color:#7a5410}}
+  .vx-tag.below{{background:#edf0ee}}
+  .vx-flags{{margin:4px 0 6px;padding-left:20px}} .vx-flags li{{margin:3px 0}}
+  .vx-ppv{{font-size:13px;color:var(--muted)}} .vx-warn{{color:#a4461f}}
   .vx-small{{font-size:13px;color:var(--muted)}}
   .vx-reject{{background:#fdeeee;border:1px solid #f1c4c4;border-radius:12px;padding:12px 16px;margin-top:12px}}
 </style>

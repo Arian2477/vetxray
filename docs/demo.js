@@ -226,7 +226,7 @@
   }
 
   // ------------------------------------------------------------ drawing
-  function camUp(cam, k) {                               // (12, 12) -> (512, 512) bilinear, align_corners=False
+  function camUp(cam, k, gain = 1) {                     // (12, 12) -> (512, 512) bilinear, align_corners=False
     const n = 12, s = n / SIZE, out = new Float32Array(SIZE * SIZE), base = k * n * n;
     let mx = 1e-8;
     for (let y = 0; y < SIZE; y++) {
@@ -238,7 +238,7 @@
         out[y * SIZE + x] = v; if (v > mx) mx = v;
       }
     }
-    return out.map((v) => v / mx);
+    return out.map((v) => (v / mx) * gain);             // gain < 1 fades the map for findings below threshold
   }
   function draw(canvas, film, cam) {                     // grey film (+ red-yellow heat), cropped to the film
     let y0 = SIZE, y1 = -1, x0 = SIZE, x1 = -1;
@@ -263,6 +263,15 @@
   // ------------------------------------------------------------ UI
   const $ = (id) => document.getElementById(id);
   const pct = (v) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
+  // score / threshold -> a word, so a raw "43%" is not read as a probability
+  const level = (f) => {
+    const r = f.score / f.thr;
+    if (r >= 2) return ["strong", "Score at least twice the threshold"];
+    if (r >= 1) return ["borderline", "Score just above the threshold"];
+    if (r >= 0.5) return ["below", "Score below the threshold"];
+    return ["", ""];
+  };
+  const ppvText = (f) => (f.m.PPV != null ? `in testing, ${Math.round(f.m.PPV * 100)}% of these flags were confirmed` : "");
   function render(res) {
     const box = $("vx-result");
     box.hidden = false;
@@ -280,7 +289,10 @@
           <figcaption id="vx-cap"></figcaption></figure>
         <div>
           <p class="vx-summary">${flagged.length
-            ? `<b>${flagged.length} finding${flagged.length > 1 ? "s" : ""} above threshold:</b> ${flagged.map((f) => f.name).join(", ")}.`
+            ? `<b>${flagged.length} finding${flagged.length > 1 ? "s" : ""} above threshold:</b></p>
+              <ul class="vx-flags">${flagged.map((f) => `<li><b>${f.name}</b> <span class="vx-tag ${level(f)[0]}">${level(f)[0]}</span>
+                <span class="vx-ppv">${ppvText(f)}</span></li>`).join("")}</ul><p class="vx-small">`
+              + "A flag means \"worth a closer look\", not a diagnosis."
             : "<b>No finding above its threshold.</b> This does not mean the chest is normal: only 7 findings are scored."}</p>
           ${notes.length ? `<p class="vx-note">Note: ${notes.join("; ")}.</p>` : ""}
           <div class="vx-list">${res.findings.map((f) => `
@@ -288,16 +300,24 @@
               <span class="vx-name">${f.name}</span>
               <span class="vx-bar"><i style="width:${Math.min(f.score / (2 * f.thr), 1) * 100}%"></i><em></em></span>
               <span class="vx-score">${pct(f.score)}</span>
+              <span class="vx-tag ${level(f)[0]}" title="${level(f)[1]}">${level(f)[0]}</span>
             </button>`).join("")}</div>
           <p class="vx-small">Bar: model score relative to the finding's threshold (the tick in the middle), chosen on
-          validation films. Click a finding to see its heat map (Grad-CAM). Scores are not calibrated probabilities.</p>
+          validation films. Scores are not calibrated probabilities: compare them with the threshold, not with 50%.
+          Click a finding to see its heat map (Grad-CAM); for findings below threshold the map is faded, because it
+          only shows where the model looked, not that it found anything.</p>
         </div>
       </div>`;
     const show = (k) => {
       const f = res.findings.find((x) => x.k === k);
-      draw($("vx-canvas"), res.film, camUp(res.cam, k));
-      $("vx-cap").textContent = `Heat map: where the model looked for "${f.name}"` +
-        (f.m.AUC ? ` (test ROC-AUC ${f.m.AUC.toFixed(2)}, sensitivity ${f.m.sensitivity.toFixed(2)})` : "");
+      const r = f.score / f.thr;
+      draw($("vx-canvas"), res.film, camUp(res.cam, k, f.flagged ? 1 : Math.max(0, r) * 0.6));
+      const stats = f.m.AUC ? ` Test ROC-AUC ${f.m.AUC.toFixed(2)}, sensitivity ${f.m.sensitivity.toFixed(2)}` +
+        (f.m.PPV != null ? `, PPV ${f.m.PPV.toFixed(2)}.` : ".") : "";
+      $("vx-cap").innerHTML = f.flagged
+        ? `Heat map: where the model found evidence for "${f.name}".${stats}`
+        : `<span class="vx-warn">"${f.name}" is ${r < 0.5 ? "far " : ""}below its threshold: this heat map is faded and
+           not meaningful.</span>${stats}`;
       box.querySelectorAll(".vx-row").forEach((b) => b.classList.toggle("sel", +b.dataset.k === k));
     };
     box.querySelectorAll(".vx-row").forEach((b) => b.addEventListener("click", () => show(+b.dataset.k)));
